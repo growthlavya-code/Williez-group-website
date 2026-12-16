@@ -1,0 +1,29 @@
+# Williez Group — static site on Apache / LiteSpeed (Hostinger)
+
+# Serve index.html for the root
+DirectoryIndex index.html
+
+# Make sure the _next folder is served (some hosts hide dot/underscore paths)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  # anything else -> 404 page
+  ErrorDocument 404 /404.html
+</IfModule>
+
+# Cache the fingerprinted build assets hard, the HTML not at all
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>

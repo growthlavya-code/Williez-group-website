@@ -68,3 +68,48 @@ The original single file was 2.1 MB. After pulling the images and scripts out:
 | Behaviour | `public/js/*.js` |
 | Images | `public/images/` |
 | Title, description, social preview | `app/layout.tsx` |
+
+## Deploying to Hostinger from Git
+
+Hostinger's Git integration **pulls files from a branch — it does not run a
+build**. So `main` (the source) is not what gets deployed; the `deploy` branch
+is, and it holds the built static site.
+
+```
+push to main  ->  GitHub Actions builds  ->  force-pushes out/ to deploy  ->  Hostinger pulls
+```
+
+`.github/workflows/deploy.yml` does the middle two steps. Nothing to run by hand.
+
+### One-time setup in hPanel
+
+1. **Websites → Add website → Free subdomain** (no domain needed; Hostinger
+   generates one and it supports SSL).
+2. Open that website's **Dashboard → Advanced → Git**.
+3. **Continue with GitHub**, authorise, pick this repository.
+4. Set the branch to **`deploy`** — not `main`.
+5. Set the directory to **`public_html`**.
+6. Leave auto-deployment on.
+
+Empty `public_html` first if Hostinger put a placeholder `index.html` or
+`default.php` there.
+
+### After that
+
+Push to `main`. The Action builds, updates `deploy`, and Hostinger pulls it.
+Watch a run under the repo's **Actions** tab.
+
+To deploy without changing code, run the workflow by hand: **Actions → Build
+and publish to the deploy branch → Run workflow**.
+
+### Connecting a real domain later
+
+**Websites → Connect domain** replaces the free subdomain. Nothing needs
+redeploying.
+
+### `deploy/.htaccess`
+
+Copied into the build output by the workflow. It sets `index.html` as the
+directory index, makes sure the `_next` folder is served (some Apache setups
+hide underscore paths), caches the fingerprinted assets for a year and the HTML
+not at all, and enables gzip.
