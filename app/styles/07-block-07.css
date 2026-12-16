@@ -1,0 +1,8 @@
+/* Vector logo sizing */
+#structure .tree-logo,#structure .tree-spot-logo{mix-blend-mode:normal;filter:none;object-fit:contain}
+#structure .tree-node:not([data-sector="0"]) .tree-logo{width:78%;max-width:210px;max-height:76px;height:auto}
+#structure .tree-node[data-sector="0"] .tree-logos > .tree-logo{max-height:54px;max-width:88px}
+#structure .atlas-school .tree-logo{max-height:48px;max-width:62px}
+#structure .tree-spot-logo{max-width:190px;max-height:76px}
+#structure[data-active="2"] .tree-spot-logo{max-width:240px;max-height:70px}
+@media(max-width:600px){#structure .tree-node:not([data-sector="0"]) .tree-logo{max-height:52px;width:88%}#structure .tree-node[data-sector="0"] .tree-logos > .tree-logo{max-height:40px;max-width:58px}#structure .atlas-school .tree-logo{max-height:34px;max-width:42px}#structure .tree-spot-logo{max-height:65px}}
