@@ -26,6 +26,8 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
     <html lang="en">
       <head>
         <style dangerouslySetInnerHTML={{ __html: FONTS }} />
+        {/* plain script (no framework code), so the page also works as a standalone file */}
+        <script src="js/suvvidha.js" defer />
       </head>
       <body className="sk">{children}</body>
     </html>

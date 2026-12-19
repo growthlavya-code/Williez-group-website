@@ -1,6 +1,15 @@
-import Reveal from './Reveal';
 
 const IMG = 'images/suvvidha/';
+
+const GALLERY = [
+  { src: 'stage1.jpg', alt: 'On stage at a Williez Educrew forum', pos: '50% 45%' },
+  { src: 'kids.jpg', alt: 'With children at Williez Education', pos: '60% 55%' },
+  { src: 'award.jpg', alt: 'Receiving an award', pos: '48% 40%' },
+  { src: 'meeting.jpg', alt: 'In a meeting', pos: '58% 50%' },
+  { src: 'stage2.jpg', alt: 'With delegates at a forum', pos: '50% 50%' },
+  { src: 'cert.jpg', alt: 'At Williez Foundation', pos: '70% 35%' },
+  { src: 'portrait.jpg', alt: 'At an event', pos: '50% 25%' },
+];
 
 const I = {
   check: <path d="M5 12.5 10 17 19 7" />,
@@ -155,7 +164,7 @@ export default function SuvvidhaKannan() {
                   </i>
                   <div>
                     <b>Founder &amp; Director</b>
-                    <span>Williez Education Pvt. Ltd.</span>
+                    <span>Williez Education</span>
                   </div>
                 </div>
                 <div className="role">
@@ -164,7 +173,7 @@ export default function SuvvidhaKannan() {
                   </i>
                   <div>
                     <b>Founder &amp; Director</b>
-                    <span>Williez Educrew Pvt. Ltd.</span>
+                    <span>Williez Educrew</span>
                   </div>
                 </div>
                 <div className="role">
@@ -197,6 +206,46 @@ export default function SuvvidhaKannan() {
           </div>
         </section>
 
+        {/* IN ACTION — black & white photo slider with her cut-out portrait in the centre */}
+        <section className="inaction" aria-label="Suvvidha Kannan in action">
+          <div className="wrap ia-head">
+            <div data-r>
+              <span className="kicker">In Action</span>
+              <h2>
+                Leading from <span className="g">the front.</span>
+              </h2>
+            </div>
+            <div className="ia-tools">
+              <span>Drag to browse</span>
+              <button type="button" id="iaBack" aria-label="Previous photograph">←</button>
+              <button type="button" id="iaPause" aria-label="Pause slider" aria-pressed="false">Ⅱ</button>
+              <button type="button" id="iaNext" aria-label="Next photograph">→</button>
+            </div>
+          </div>
+          <div className="ia-stage">
+            <div className="ia-window" id="iaWindow">
+              <div className="ia-track" id="iaTrack">
+                {[...GALLERY, ...GALLERY].map((g, i) => (
+                  <figure key={i} className="ia-item" aria-hidden={i >= GALLERY.length ? true : undefined}>
+                    <img src={`${IMG}${g.src}`} alt={i < GALLERY.length ? g.alt : ''} style={{ objectPosition: g.pos }} draggable={false} />
+                  </figure>
+                ))}
+              </div>
+            </div>
+            <svg className="ia-mask top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0H1440V40C1440 40 1200 100 720 100C240 100 0 40 0 40V0Z" />
+            </svg>
+            <svg className="ia-mask bottom" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 100H1440V60C1440 60 1200 0 720 0C240 0 0 60 0 60V100Z" />
+            </svg>
+            <div className="ia-hero" aria-hidden="true">
+              <span className="ia-ring" />
+              <img src={`${IMG}cutout.webp`} alt="" />
+            </div>
+          </div>
+          <p className="ia-name">Suvvidha Kannan · Entrepreneur. Educationist. Institution Builder.</p>
+        </section>
+
         {/* MISSION-STYLE CARDS — the three ventures */}
         <section id="ventures" className="sec ventures">
           <Head mark="legacy" kicker="An Evolving Legacy">
@@ -225,9 +274,10 @@ export default function SuvvidhaKannan() {
               <div className="card-b">
                 <h3>Williez Educrew</h3>
                 <p className="tag">Bringing Perspectives Together.</p>
-                <a href="#educrew" className="btn-sm">
-                  Flagship brands <span>→</span>
-                </a>
+                <p>
+                  Through Global EDu Crew, the enterprise curates distinguished forums that bring together
+                  influential voices, business leaders, entrepreneurs, educators and decision-makers.
+                </p>
               </div>
             </article>
             <article className="card" data-r>
@@ -237,9 +287,10 @@ export default function SuvvidhaKannan() {
               <div className="card-b">
                 <h3>Williez Foundation</h3>
                 <p className="tag">No Child Should Have to Give Up on Education.</p>
-                <a href="#foundation" className="btn-sm">
-                  Purpose beyond enterprise <span>→</span>
-                </a>
+                <p>
+                  Through Williez Foundation, she works towards equitable access to education, early childhood
+                  development and educational continuity.
+                </p>
               </div>
             </article>
           </div>
@@ -295,6 +346,14 @@ export default function SuvvidhaKannan() {
               <span>
                 evolved into the establishment of her first educational institution in 2009, laying the
                 foundation for Williez Group.
+              </span>
+            </div>
+            <div className="cnt-line" aria-hidden="true" />
+            <div className="cnt">
+              <b className="word">Educrew</b>
+              <span>
+                <strong>Williez Educrew</strong> — Bringing Perspectives Together. Creating spaces for intellectual
+                exchange, strategic collaborations and meaningful opportunities.
               </span>
             </div>
           </div>
@@ -472,7 +531,6 @@ export default function SuvvidhaKannan() {
         </div>
       </footer>
 
-      <Reveal />
     </>
   );
 }
