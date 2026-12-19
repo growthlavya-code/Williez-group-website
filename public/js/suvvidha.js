@@ -81,8 +81,9 @@
   setPaused(paused);
   requestAnimationFrame(tick);
 
-  document.getElementById('iaBack').addEventListener('click', function () { nudge(-1); });
-  document.getElementById('iaNext').addEventListener('click', function () { nudge(1); });
+  var back = document.getElementById('iaBack'), next = document.getElementById('iaNext');
+  if (back) back.addEventListener('click', function () { nudge(-1); });
+  if (next) next.addEventListener('click', function () { nudge(1); });
   if (pauseBtn) pauseBtn.addEventListener('click', function () { setPaused(!paused); });
 
   win.addEventListener('pointerdown', function (e) {

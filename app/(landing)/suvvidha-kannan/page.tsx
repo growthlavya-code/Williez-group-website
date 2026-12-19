@@ -215,11 +215,6 @@ export default function SuvvidhaKannan() {
                 Leading from <span className="g">the front.</span>
               </h2>
             </div>
-            <div className="ia-tools">
-              <span>Drag to browse</span>
-              <button type="button" id="iaBack" aria-label="Previous photograph">←</button>
-              <button type="button" id="iaNext" aria-label="Next photograph">→</button>
-            </div>
           </div>
           <div className="ia-stage">
             <div className="ia-window" id="iaWindow">
