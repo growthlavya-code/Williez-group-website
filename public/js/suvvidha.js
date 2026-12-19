@@ -35,13 +35,14 @@
   var track = document.getElementById('iaTrack');
   if (!win || !track) return;
   var pauseBtn = document.getElementById('iaPause');
-  var paused = reduce, dragging = false, hold = 0, startX = 0, startLeft = 0, last = 0;
+  var paused = false, dragging = false, hold = 0, startX = 0, startLeft = 0, last = 0, pos = 1;
 
   function half() { return track.scrollWidth / 2; }
   function wrap() {
     var h = half();
     if (win.scrollLeft >= h) win.scrollLeft -= h;
     else if (win.scrollLeft <= 0) win.scrollLeft += h;
+    pos = win.scrollLeft;
   }
   function itemW() {
     var it = track.querySelector('.ia-item');
@@ -50,17 +51,23 @@
   function setPaused(p) {
     paused = p;
     if (pauseBtn) {
-      pauseBtn.setAttribute('aria-pressed', String(p));
-      pauseBtn.textContent = p ? '▶' : 'Ⅱ';
-      pauseBtn.setAttribute('aria-label', p ? 'Play slider' : 'Pause slider');
+      pauseBtn.setAttribute('aria-pressed', String(!p));
+      pauseBtn.classList.toggle('on', !p);
+      var lbl = pauseBtn.querySelector('b');
+      if (lbl) lbl.textContent = p ? 'Auto slide: off' : 'Auto slide: on';
+      pauseBtn.setAttribute('aria-label', p ? 'Turn auto slide on' : 'Turn auto slide off');
     }
   }
   function tick(t) {
     var dt = last ? Math.min(50, t - last) : 16;
     last = t;
     if (!paused && !dragging && t > hold) {
-      win.scrollLeft += dt * 0.045;
-      wrap();
+      pos += dt * 0.06;
+      var h = half();
+      if (pos >= h) pos -= h;
+      win.scrollLeft = pos;
+    } else {
+      pos = win.scrollLeft;
     }
     requestAnimationFrame(tick);
   }
@@ -70,7 +77,7 @@
     setTimeout(wrap, 600);
   }
 
-  win.scrollLeft = 1;
+  win.scrollLeft = pos;
   setPaused(paused);
   requestAnimationFrame(tick);
 
