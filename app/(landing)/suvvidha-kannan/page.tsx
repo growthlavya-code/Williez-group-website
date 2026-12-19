@@ -2,193 +2,211 @@ import Reveal from './Reveal';
 
 const IMG = 'images/suvvidha/';
 
-const Icon = {
+const I = {
+  check: <path d="M5 12.5 10 17 19 7" />,
   cap: (
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <path d="M4 18 24 9l20 9-20 9L4 18Z" />
-      <path d="M12 22v9c0 3 5.5 6 12 6s12-3 12-6v-9" />
-      <path d="M44 18v11" />
-    </svg>
+    <>
+      <path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z" />
+      <path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" />
+    </>
   ),
   people: (
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="15" r="6" />
-      <path d="M13 38c0-7 5-11 11-11s11 4 11 11" />
-      <circle cx="10" cy="19" r="4" />
-      <path d="M3 36c0-5 3-8 7-8" />
-      <circle cx="38" cy="19" r="4" />
-      <path d="M45 36c0-5-3-8-7-8" />
-    </svg>
+    <>
+      <circle cx="12" cy="8" r="3.2" />
+      <path d="M6.5 19c0-3.4 2.5-5.5 5.5-5.5s5.5 2.1 5.5 5.5" />
+      <circle cx="5" cy="10" r="2.2" />
+      <path d="M1.5 18c0-2.5 1.5-4 3.5-4" />
+      <circle cx="19" cy="10" r="2.2" />
+      <path d="M22.5 18c0-2.5-1.5-4-3.5-4" />
+    </>
   ),
   heart: (
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <path d="M24 20c-2-5-11-6-12 1-1 6 12 13 12 13s13-7 12-13c-1-7-10-6-12-1Z" />
-      <path d="M4 34h8l8 5h12l10-7c1.5-1-.5-4-2.5-3L32 33" />
-      <path d="M20 33h9" />
-    </svg>
+    <>
+      <path d="M12 10c-1-2.6-5.6-3-6 .5-.4 3 6 6.5 6 6.5s6.4-3.5 6-6.5c-.4-3.5-5-3.1-6-.5Z" />
+      <path d="M2 17h3.5l4 2.5h6l5-3.5" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z" />
+    </>
+  ),
+  child: (
+    <>
+      <circle cx="12" cy="6" r="2.6" />
+      <path d="M12 9.5v6M8 11l4 1.5 4-1.5M9.5 21l2.5-5.5 2.5 5.5" />
+    </>
+  ),
+  case: (
+    <>
+      <rect x="3" y="7.5" width="18" height="12" rx="2" />
+      <path d="M9 7.5V5.5h6v2M3 13h18" />
+    </>
+  ),
+  door: (
+    <>
+      <path d="M5 21V4h10v17M15 6h4v15M3 21h18" />
+      <circle cx="12" cy="13" r=".9" />
+    </>
+  ),
+  tree: (
+    <>
+      <path d="M12 21v-7M12 14l-3-3M12 15l3.5-3.5" />
+      <path d="M12 3c3.9 0 7 2.9 7 6.5 0 2.6-1.7 4.3-4 5H9c-2.3-.7-4-2.4-4-5C5 5.9 8.1 3 12 3Z" />
+    </>
   ),
 };
+
+const Ico = ({ d }: { d: React.ReactNode }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    {d}
+  </svg>
+);
+
+/** Section heading with the large faint word behind it, as in the reference theme. */
+const Head = ({ mark, kicker, children, left }: { mark: string; kicker: string; children: React.ReactNode; left?: boolean }) => (
+  <div className={`head${left ? ' left' : ''}`} data-r>
+    <span className="mark" aria-hidden="true">{mark}</span>
+    <span className="kicker">{kicker}</span>
+    <h2>{children}</h2>
+  </div>
+);
 
 export default function SuvvidhaKannan() {
   return (
     <>
-      <header className="sk-nav">
-        <div className="wrap nav-in">
-          <a href="#top" className="brand" aria-label="Williez Group">
-            <img src={`${IMG}logo.svg`} alt="Williez Group" />
-          </a>
-          <nav>
-            <a href="#about">About</a>
-            <a href="#philosophy">Philosophy</a>
-            <a href="#ventures">Ventures</a>
-            <a href="#foundation">Foundation</a>
-            <a href="#legacy">Legacy</a>
-          </nav>
-          <a href="./" className="btn sm">Williez Group</a>
+      {/* TOP BAR */}
+      <div className="topbar">
+        <div className="tb-in">
+          <span className="tb-ic">
+            <Ico d={I.check} />
+          </span>
+          <span className="tb-t">An Entrepreneurial Journey Since 2005.</span>
+          <span className="tb-r">Mumbai · India</span>
         </div>
+      </div>
+
+      {/* HEADER */}
+      <header className="hdr">
+        <a href="#top" className="logo-tile" aria-label="Williez Group">
+          <img src={`${IMG}logo.svg`} alt="Williez Group" />
+        </a>
+        <nav className="menu">
+          <a href="#top" className="on">Home</a>
+          <a href="#about">About</a>
+          <a href="#ventures">Ventures</a>
+          <a href="#educrew">Educrew</a>
+          <a href="#foundation">Foundation</a>
+          <a href="#legacy">Legacy</a>
+        </nav>
+        <a href="./" className="hdr-sq" aria-label="Williez Group website">
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+        </a>
       </header>
 
       <main id="top">
-        {/* HERO */}
+        {/* HERO — the whole portrait, uncropped, blended into a light background */}
         <section className="hero">
-          <div className="stripes" aria-hidden="true" />
-          <div className="dots" aria-hidden="true" />
-          <div className="wrap hero-in">
+          <div className="hero-bg" aria-hidden="true" style={{ backgroundImage: `url(${IMG}stage1.jpg)` }} />
+          <img className="hero-person" src={`${IMG}portrait.jpg`} alt="Suvvidha Kannan" />
+          <div className="hero-in">
             <div className="hero-copy" data-r>
-              <span className="eyebrow light">Leadership Profile</span>
+              <span className="kicker">Leadership Profile</span>
               <h1>
-                Suvvidha
-                <br />
-                Kannan
+                Suvvidha <span className="g">Kannan</span>
               </h1>
-              <p className="hero-sub">Entrepreneur. Educationist. Institution Builder.</p>
-              <p className="hero-line">
-                <em>An Entrepreneurial Journey Since 2005.</em>
+              <p className="hero-titles">
+                Entrepreneur. Educationist. <span className="g">Institution Builder.</span>
               </p>
-              <div className="cta">
-                <a href="#about" className="btn white">Her Journey</a>
-                <a href="#ventures" className="btn ghost">Williez Ventures</a>
+              <p className="hero-line">An Entrepreneurial Journey Since 2005.</p>
+              <a href="#about" className="btn-ck">
+                Her Journey
+                <span>
+                  <Ico d={I.check} />
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* AT A GLANCE — roles card + about block */}
+        <section id="about" className="sec glance">
+          <Head mark="vision" kicker="Suvvidha Kannan">
+            The Woman Behind
+            <br />
+            the Vision
+          </Head>
+          <div className="wrap glance-grid">
+            <div className="roles-card" data-r>
+              <div className="rc-ph" style={{ backgroundImage: `url(${IMG}stage1.jpg)` }} />
+              <div className="rc-in">
+                <div className="role">
+                  <i>
+                    <Ico d={I.cap} />
+                  </i>
+                  <div>
+                    <b>Founder &amp; Director</b>
+                    <span>Williez Education Pvt. Ltd.</span>
+                  </div>
+                </div>
+                <div className="role">
+                  <i>
+                    <Ico d={I.people} />
+                  </i>
+                  <div>
+                    <b>Founder &amp; Director</b>
+                    <span>Williez Educrew Pvt. Ltd.</span>
+                  </div>
+                </div>
+                <div className="role">
+                  <i>
+                    <Ico d={I.heart} />
+                  </i>
+                  <div>
+                    <b>Chairman</b>
+                    <span>Williez Foundation</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="hero-photo" data-r>
-              <div className="arch">
-                <img src={`${IMG}portrait.jpg`} alt="Suvvidha Kannan" />
+            <div className="about-card" data-r>
+              <div className="ac-ph">
+                <img src={`${IMG}meeting.jpg`} alt="Suvvidha Kannan in a meeting" />
               </div>
-              <div className="since">
-                <b>2005</b>
-                <span>Since</span>
+              <div className="ac-in">
+                <span className="kicker">Entrepreneur. Educationist.</span>
+                <p className="lead">
+                  Suvvidha Kannan is an entrepreneur and educationist with over two decades of experience in
+                  institution building, enterprise development and social impact.
+                </p>
+                <p>
+                  Her journey reflects independent thinking, entrepreneurial conviction and the ambition to build
+                  institutions of enduring significance.
+                </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ROLES BAR */}
-        <section className="roles wrap" data-r>
-          <div className="role">
-            <i>{Icon.cap}</i>
-            <div>
-              <b>Founder &amp; Director</b>
-              <span>Williez Education Pvt. Ltd.</span>
-            </div>
-          </div>
-          <div className="role">
-            <i>{Icon.people}</i>
-            <div>
-              <b>Founder &amp; Director</b>
-              <span>Williez Educrew Pvt. Ltd.</span>
-            </div>
-          </div>
-          <div className="role">
-            <i>{Icon.heart}</i>
-            <div>
-              <b>Chairman</b>
-              <span>Williez Foundation</span>
-            </div>
-          </div>
-        </section>
-
-        {/* 01 ABOUT */}
-        <section id="about" className="about wrap">
-          <div className="collage" data-r>
-            <img className="c1" src={`${IMG}meeting.jpg`} alt="Suvvidha Kannan in a meeting" />
-            <img className="c2" src={`${IMG}kids.jpg`} alt="Suvvidha Kannan with children" />
-            <div className="badge">
-              <b>01</b>
-            </div>
-          </div>
-          <div className="about-copy" data-r>
-            <span className="eyebrow">01 / The Woman Behind the Vision</span>
-            <h2>
-              The Woman Behind <span className="g">the Vision</span>
-            </h2>
-            <p className="lead">
-              Suvvidha Kannan is an entrepreneur and educationist with over two decades of experience in
-              institution building, enterprise development and social impact.
-            </p>
-            <ul className="ticks">
-              <li>
-                <b>2005</b>
-                <span>What began with home tuitions in 2005</span>
-              </li>
-              <li>
-                <b>2009</b>
-                <span>evolved into the establishment of her first educational institution in 2009, laying the foundation for Williez Group.</span>
-              </li>
-            </ul>
-            <p>
-              Her journey reflects independent thinking, entrepreneurial conviction and the ambition to build
-              institutions of enduring significance.
-            </p>
-          </div>
-        </section>
-
-        {/* 02 PHILOSOPHY */}
-        <section id="philosophy" className="philo">
-          <div className="wrap" data-r>
-            <span className="eyebrow">02 / The Entrepreneurial Philosophy</span>
-            <h2 className="big">
-              Beyond Business.
-              <br />
-              <span className="g">Beyond Boundaries.</span>
-            </h2>
-            <div className="two">
-              <p>
-                For Suvvidha, entrepreneurship is about recognising possibilities, creating opportunities and
-                building enterprises with lasting relevance.
-              </p>
-              <p>
-                Her leadership brings together strategic ambition, institutional excellence and social
-                responsibility, extending beyond conventional industry boundaries.
-              </p>
-            </div>
-            <div className="counters">
-              <div>
-                <b data-count="2005" data-from="1980">2005</b>
-                <span>Home tuitions</span>
-              </div>
-              <div>
-                <b data-count="2009" data-from="1980">2009</b>
-                <span>First educational institution</span>
-              </div>
-              <div>
-                <b>Two Decades</b>
-                <span>of Entrepreneurship</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 03 VENTURES */}
-        <section id="ventures" className="ventures wrap">
-          <div className="sec-head" data-r>
-            <span className="eyebrow">03 / An Evolving Legacy</span>
-            <h2>
-              Distinct Ventures. <span className="g">A Collective Purpose.</span>
-            </h2>
-          </div>
-          <div className="cards">
+        {/* MISSION-STYLE CARDS — the three ventures */}
+        <section id="ventures" className="sec ventures">
+          <Head mark="legacy" kicker="An Evolving Legacy">
+            Distinct Ventures.
+            <br />
+            <span className="g">A Collective Purpose.</span>
+          </Head>
+          <div className="wrap cards">
             <article className="card" data-r>
-              <div className="ph">
+              <div className="card-ph">
                 <img src={`${IMG}kids.jpg`} alt="Williez Education" />
               </div>
               <div className="card-b">
@@ -201,159 +219,256 @@ export default function SuvvidhaKannan() {
               </div>
             </article>
             <article className="card" data-r>
-              <div className="ph">
-                <img src={`${IMG}stage2.jpg`} alt="Williez Educrew forum" />
+              <div className="card-ph">
+                <img src={`${IMG}stage2.jpg`} alt="Williez Educrew" />
               </div>
               <div className="card-b">
                 <h3>Williez Educrew</h3>
                 <p className="tag">Bringing Perspectives Together.</p>
-                <p>
-                  Through Global EDu Crew, the enterprise curates distinguished forums that bring together
-                  influential voices, business leaders, entrepreneurs, educators and decision-makers.
-                </p>
+                <a href="#educrew" className="btn-sm">
+                  Flagship brands <span>→</span>
+                </a>
               </div>
             </article>
             <article className="card" data-r>
-              <div className="ph">
-                <img src={`${IMG}cert.jpg`} alt="Williez Foundation" style={{ objectPosition: '75% 30%' }} />
+              <div className="card-ph">
+                <img src={`${IMG}cert.jpg`} alt="Williez Foundation" style={{ objectPosition: '78% 30%' }} />
               </div>
               <div className="card-b">
                 <h3>Williez Foundation</h3>
                 <p className="tag">No Child Should Have to Give Up on Education.</p>
-                <p>
-                  Through Williez Foundation, she works towards equitable access to education, early childhood
-                  development and educational continuity.
-                </p>
+                <a href="#foundation" className="btn-sm">
+                  Purpose beyond enterprise <span>→</span>
+                </a>
               </div>
             </article>
           </div>
-          <blockquote className="belief" data-r>
-            Built on the belief that the earliest years of life deserve the greatest attention.
-          </blockquote>
         </section>
 
-        {/* FLAGSHIP FORUMS */}
-        <section className="forums">
-          <div className="stripes soft" aria-hidden="true" />
-          <div className="wrap forums-in">
-            <div className="forums-copy" data-r>
-              <span className="eyebrow light">Williez Educrew</span>
-              <h2>Its flagship brands include:</h2>
-              <div className="pills">
-                <div className="pill">
-                  <b>GEC</b>
-                  <span>Global Education Conclave</span>
-                </div>
-                <div className="pill">
-                  <b>EYES</b>
-                  <span>Early Years Education Summit</span>
-                </div>
-                <div className="pill">
-                  <b>GBC</b>
-                  <span>Global Business Conclave</span>
-                </div>
-              </div>
-              <p className="close">
-                Creating spaces for intellectual exchange, strategic collaborations and meaningful opportunities.
-              </p>
+        {/* GOLD STRIP with photo — like the reference's manifesto strip */}
+        <section className="strip">
+          <div className="wrap strip-in" data-r>
+            <h2>Built on the belief that the earliest years of life deserve the greatest attention.</h2>
+            <img src={`${IMG}kids.jpg`} alt="" className="strip-ph" />
+          </div>
+        </section>
+
+        {/* MEET — photo + philosophy */}
+        <section id="philosophy" className="sec meet">
+          <div className="wrap meet-grid">
+            <div className="meet-ph" data-r>
+              <img src={`${IMG}award.jpg`} alt="Suvvidha Kannan receiving an award" />
             </div>
-            <div className="forums-photo" data-r>
-              <img src={`${IMG}stage1.jpg`} alt="Williez Educrew forum on stage" />
+            <div className="meet-copy">
+              <Head mark="beyond" kicker="The Entrepreneurial Philosophy" left>
+                Beyond Business.
+                <br />
+                <span className="g">Beyond Boundaries.</span>
+              </Head>
+              <div data-r>
+                <p>
+                  For Suvvidha, entrepreneurship is about recognising possibilities, creating opportunities and
+                  building enterprises with lasting relevance.
+                </p>
+                <p>
+                  Her leadership brings together strategic ambition, institutional excellence and social
+                  responsibility, extending beyond conventional industry boundaries.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 04 FOUNDATION */}
-        <section id="foundation" className="found wrap">
-          <div className="found-copy" data-r>
-            <span className="eyebrow">04 / Purpose Beyond Enterprise</span>
-            <h3 className="kicker">Williez Foundation</h3>
-            <h2>
-              No Child Should Have to <span className="g">Give Up on Education.</span>
-            </h2>
+        {/* COUNTER — like the reference's big contribution figure */}
+        <section className="sec counter">
+          <Head mark="journey" kicker="Since 2005">
+            An Entrepreneurial Journey
+          </Head>
+          <div className="wrap count-row" data-r>
+            <div className="cnt">
+              <b data-count="2005" data-from="1950">2005</b>
+              <span>What began with home tuitions in 2005</span>
+            </div>
+            <div className="cnt-line" aria-hidden="true" />
+            <div className="cnt">
+              <b data-count="2009" data-from="1950">2009</b>
+              <span>
+                evolved into the establishment of her first educational institution in 2009, laying the
+                foundation for Williez Group.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* FULL-WIDTH PHOTO BAND — Educrew */}
+        <section id="educrew" className="band" style={{ backgroundImage: `url(${IMG}stage2.jpg)` }}>
+          <div className="band-panel" data-r>
+            <span className="kicker light">Williez Educrew</span>
+            <h2>Bringing Perspectives Together.</h2>
             <p>
-              Education remains at the heart of Suvvidha’s journey, both as an entrepreneurial pursuit and a
-              social responsibility.
+              Through Global EDu Crew, the enterprise curates distinguished forums that bring together influential
+              voices, business leaders, entrepreneurs, educators and decision-makers.
             </p>
-            <p>
-              Through Williez Foundation, she works towards equitable access to education, early childhood
-              development and educational continuity.
+            <p className="small-h">Its flagship brands include:</p>
+            <ul className="brands">
+              <li>
+                <i>
+                  <Ico d={I.globe} />
+                </i>
+                <span>
+                  Global Education Conclave <b>(GEC)</b>
+                </span>
+              </li>
+              <li>
+                <i>
+                  <Ico d={I.child} />
+                </i>
+                <span>
+                  Early Years Education Summit <b>(EYES)</b>
+                </span>
+              </li>
+              <li>
+                <i>
+                  <Ico d={I.case} />
+                </i>
+                <span>
+                  Global Business Conclave <b>(GBC)</b>
+                </span>
+              </li>
+            </ul>
+            <p className="band-close">
+              Creating spaces for intellectual exchange, strategic collaborations and meaningful opportunities.
             </p>
-            <div className="kiran">
+          </div>
+        </section>
+
+        {/* FOUNDATION */}
+        <section id="foundation" className="sec found">
+          <Head mark="purpose" kicker="Purpose Beyond Enterprise">
+            Williez Foundation
+          </Head>
+          <div className="wrap found-grid">
+            <div className="found-ph" data-r>
+              <img src={`${IMG}cert.jpg`} alt="Suvvidha Kannan at Williez Foundation" />
+            </div>
+            <div className="found-copy" data-r>
+              <h3>
+                No Child Should Have to <span className="g">Give Up on Education.</span>
+              </h3>
               <p>
+                Education remains at the heart of Suvvidha’s journey, both as an entrepreneurial pursuit and a
+                social responsibility.
+              </p>
+              <p>
+                Through Williez Foundation, she works towards equitable access to education, early childhood
+                development and educational continuity.
+              </p>
+              <p className="kiran">
                 Her commitment extends beyond conventional classrooms, reaching underserved children, including
                 those living within prison environments through the <b>Nanhi Kiran initiative.</b>
               </p>
             </div>
-            <p className="belief-line">
-              She believes that a child’s circumstances should never determine their right to education or the
-              possibilities of their future.
+          </div>
+        </section>
+
+        {/* QUOTE BAND — like the reference's testimonial section */}
+        <section className="quote">
+          <span className="mark light" aria-hidden="true">belief</span>
+          <div className="wrap quote-in" data-r>
+            <img src={`${IMG}cert.jpg`} alt="" className="q-face" />
+            <div>
+              <span className="q-mk">“</span>
+              <p>
+                She believes that a child’s circumstances should never determine their right to education or the
+                possibilities of their future.
+              </p>
+              <span className="q-by">Suvvidha Kannan</span>
+            </div>
+          </div>
+        </section>
+
+        {/* LEGACY */}
+        <section id="legacy" className="sec legacy">
+          <Head mark="legacy" kicker="Leadership &amp; Legacy">
+            Building for Generations,
+            <br />
+            <span className="g">Not Just for Today.</span>
+          </Head>
+          <div className="wrap leg-txt" data-r>
+            <p>
+              Suvvidha’s vision is to build institutions that outlive their founders, enterprises that remain
+              relevant across generations and initiatives that contribute meaningfully to society.
+            </p>
+            <p>
+              For her, success is measured not merely by the scale of an enterprise, but by the opportunities it
+              creates, the lives it influences and the legacy it leaves behind.
             </p>
           </div>
-          <div className="found-photo" data-r>
-            <img src={`${IMG}cert.jpg`} alt="Suvvidha Kannan at Williez Foundation" />
-          </div>
-        </section>
-
-        {/* 05 LEGACY */}
-        <section id="legacy" className="legacy">
-          <div className="wrap legacy-in">
-            <div className="legacy-photo" data-r>
-              <img src={`${IMG}award.jpg`} alt="Suvvidha Kannan receiving an award" />
+          <div className="wrap trio">
+            <div className="t" data-r>
+              <i>
+                <Ico d={I.door} />
+              </i>
+              <span>The opportunities it creates</span>
             </div>
-            <div className="legacy-copy" data-r>
-              <span className="eyebrow">05 / Leadership &amp; Legacy</span>
-              <h2>
-                Building for Generations, <span className="g">Not Just for Today.</span>
-              </h2>
-              <p>
-                Suvvidha’s vision is to build institutions that outlive their founders, enterprises that remain
-                relevant across generations and initiatives that contribute meaningfully to society.
-              </p>
-              <p>
-                For her, success is measured not merely by the scale of an enterprise, but by the opportunities it
-                creates, the lives it influences and the legacy it leaves behind.
-              </p>
+            <div className="t" data-r>
+              <i>
+                <Ico d={I.people} />
+              </i>
+              <span>The lives it influences</span>
             </div>
-          </div>
-          <div className="wrap trio" data-r>
-            <div>
-              <i>01</i>
-              <span>the opportunities it creates</span>
-            </div>
-            <div>
-              <i>02</i>
-              <span>the lives it influences</span>
-            </div>
-            <div>
-              <i>03</i>
-              <span>the legacy it leaves behind</span>
+            <div className="t" data-r>
+              <i>
+                <Ico d={I.tree} />
+              </i>
+              <span>The legacy it leaves behind</span>
             </div>
           </div>
         </section>
 
-        {/* CLOSING */}
-        <section className="closing">
-          <div className="stripes" aria-hidden="true" />
-          <div className="wrap" data-r>
-            <span className="eyebrow light">Suvvidha Kannan</span>
+        {/* CTA STRIP */}
+        <section className="cta">
+          <div className="wrap cta-in" data-r>
             <h2>
-              Two Decades of Entrepreneurship.
-              <br />
-              <em>A Commitment to Education.</em>
-              <br />
-              A Vision Beyond Boundaries.
+              Two Decades of Entrepreneurship. <span>A Commitment to Education.</span> A Vision Beyond Boundaries.
             </h2>
-            <p className="place">MUMBAI · INDIA</p>
+            <a href="./" className="btn-ck light">
+              Williez Group
+              <span>
+                <Ico d={I.check} />
+              </span>
+            </a>
           </div>
         </section>
       </main>
 
-      <footer className="sk-foot">
+      <footer className="foot">
         <div className="wrap foot-in">
-          <img src={`${IMG}logo.svg`} alt="Williez Group" />
-          <span>Suvvidha Kannan / Leadership Profile</span>
-          <a href="#top">Back to top ↑</a>
+          <div className="f-brand">
+            <div className="f-tile">
+              <img src={`${IMG}logo.svg`} alt="Williez Group" />
+            </div>
+            <p>Entrepreneur. Educationist. Institution Builder.</p>
+          </div>
+          <div>
+            <h4>Ventures</h4>
+            <a href="#ventures">Williez Education</a>
+            <a href="#educrew">Williez Educrew</a>
+            <a href="#foundation">Williez Foundation</a>
+          </div>
+          <div>
+            <h4>Profile</h4>
+            <a href="#about">The Woman Behind the Vision</a>
+            <a href="#philosophy">The Entrepreneurial Philosophy</a>
+            <a href="#legacy">Leadership &amp; Legacy</a>
+          </div>
+          <div>
+            <h4>Suvvidha Kannan</h4>
+            <p>Mumbai · India</p>
+          </div>
+        </div>
+        <div className="f-bot">
+          <div className="wrap">© Williez Group</div>
         </div>
       </footer>
 

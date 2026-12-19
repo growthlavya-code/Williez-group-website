@@ -41,7 +41,7 @@ export default function Reveal() {
     );
     els.forEach((el) => io.observe(el));
 
-    const nav = document.querySelector('.sk-nav');
+    const nav = document.querySelector('.hdr');
     const onScroll = () => nav?.classList.toggle('stuck', window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
