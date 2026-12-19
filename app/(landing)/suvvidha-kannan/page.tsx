@@ -347,14 +347,6 @@ export default function SuvvidhaKannan() {
                 foundation for Williez Group.
               </span>
             </div>
-            <div className="cnt-line" aria-hidden="true" />
-            <div className="cnt">
-              <b className="word">Educrew</b>
-              <span>
-                <strong>Williez Educrew</strong> — Bringing Perspectives Together. Creating spaces for intellectual
-                exchange, strategic collaborations and meaningful opportunities.
-              </span>
-            </div>
           </div>
         </section>
 
