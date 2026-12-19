@@ -218,10 +218,6 @@ export default function SuvvidhaKannan() {
             <div className="ia-tools">
               <span>Drag to browse</span>
               <button type="button" id="iaBack" aria-label="Previous photograph">←</button>
-              <button type="button" id="iaPause" className="ia-auto on" aria-label="Turn auto slide off" aria-pressed="true">
-                <i aria-hidden="true" />
-                <b>Auto slide: on</b>
-              </button>
               <button type="button" id="iaNext" aria-label="Next photograph">→</button>
             </div>
           </div>

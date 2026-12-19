@@ -34,7 +34,7 @@
   var win = document.getElementById('iaWindow');
   var track = document.getElementById('iaTrack');
   if (!win || !track) return;
-  var pauseBtn = document.getElementById('iaPause');
+  var pauseBtn = null; /* auto slide is always on */
   var paused = false, dragging = false, hold = 0, startX = 0, startLeft = 0, last = 0, pos = 1;
 
   function half() { return track.scrollWidth / 2; }

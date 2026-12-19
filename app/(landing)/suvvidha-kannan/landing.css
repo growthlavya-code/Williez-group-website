@@ -120,13 +120,6 @@ body.sk { margin: 0; font-family: var(--sans); color: var(--text); background: #
 .ia-tools span { font-size: 13px; color: var(--text); margin-right: 8px; }
 .ia-tools button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--g); background: #fff; color: var(--gd); font: 600 16px var(--sans); cursor: pointer; transition: background 0.25s, color 0.25s; }
 .ia-tools button:hover { background: var(--g); color: #fff; }
-.ia-tools .ia-auto { width: auto; border-radius: 999px; padding: 0 18px 0 8px; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; }
-.ia-auto i { position: relative; width: 38px; height: 22px; border-radius: 999px; background: var(--line); transition: background 0.25s; }
-.ia-auto i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform 0.25s; }
-.ia-auto.on i { background: var(--g); }
-.ia-auto.on i::after { transform: translateX(16px); }
-.ia-auto b { font-weight: 600; }
-.ia-auto:hover i { background: rgba(255,255,255,0.4); }
 .ia-tools button:focus-visible { outline: 3px solid var(--g2); outline-offset: 2px; }
 .ia-stage { position: relative; padding-top: 140px; }
 .ia-window { overflow-x: scroll; scrollbar-width: none; cursor: grab; touch-action: pan-y; user-select: none; }
