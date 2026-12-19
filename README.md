@@ -113,3 +113,16 @@ Copied into the build output by the workflow. It sets `index.html` as the
 directory index, makes sure the `_next` folder is served (some Apache setups
 hide underscore paths), caches the fingerprinted assets for a year and the HTML
 not at all, and enables gzip.
+
+## Suvvidha Kannan landing page
+
+A standalone page at `/suvvidha-kannan` (built as `suvvidha-kannan.html`), with its own
+layout and styles in `app/(landing)/suvvidha-kannan/`, so the main page's stylesheets don't
+touch it. Photos are in `public/images/suvvidha/`, fonts in `public/fonts/`.
+
+To embed it in another site:
+
+```html
+<iframe src="https://YOUR-DOMAIN/suvvidha-kannan" width="100%" height="900"
+        style="border:0" title="Suvvidha Kannan"></iframe>
+```
