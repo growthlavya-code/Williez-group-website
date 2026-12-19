@@ -32,7 +32,7 @@ jobs:
       - run: npm run build
 
       - name: Add the Apache config Hostinger needs
-        run: cp deploy/.htaccess out/.htaccess
+        run: cp deploy/.htaccess out/.htaccess && touch out/.nojekyll
 
       - name: Publish out/ to the deploy branch
         run: |
