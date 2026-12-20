@@ -96,3 +96,6 @@
 .impact .framework-title{color:#9c7a3c}
 .impact .focus-flow b{background:#9c7a3c;border-color:#9c7a3c;color:#fff}
 .impact .focus-flow span{color:#5b554b}
+
+/* ---------- photos in full colour (no black & white) ---------- */
+.hero .photo,.aboutpic img,.business-feature img,.impact-photo img,.journey-image img,.vision-tile img,.team-portrait img,.gallery-slide img,.eco-photo,.eco-mini{filter:none!important}
