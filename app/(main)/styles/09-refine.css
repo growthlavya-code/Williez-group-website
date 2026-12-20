@@ -34,3 +34,65 @@
   #businesses .business-tab{padding:14px 0;border-bottom:1px solid #e4d8c2}
   #businesses .business-tab:last-child{grid-column:1/-1}
 }
+
+/* ---------- GROUP TREE (static, not clickable) ---------- */
+#structure.gt-sec{background:#fff;padding:104px 0 110px}
+.gt-head{display:flex;justify-content:space-between;align-items:end;gap:32px}
+.gt-head h2{margin-top:17px;font:400 clamp(44px,5vw,69px)/1.05 Georgia,serif;letter-spacing:-.04em}
+.gt-head h2 em{color:#9c7a3c}
+.gt-head p{max-width:390px;font-size:16px}
+.gt{margin-top:64px;display:flex;flex-direction:column;align-items:center}
+.gt-root{width:210px;height:210px;border-radius:50%;background:#fff;border:1px solid #9c7a3c;box-shadow:0 0 0 12px #f6f1e7,0 24px 50px -20px rgba(156,122,60,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.gt-root img{width:112px;height:auto;object-fit:contain}
+.gt-root span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#9c7a3c;font-weight:700}
+.gt-trunk{width:2px;height:58px;background:#9c7a3c;margin-top:12px}
+.gt-row{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;width:100%;padding-top:44px}
+.gt-row:before{content:'';position:absolute;top:0;left:calc((100% - 72px)/8);right:calc((100% - 72px)/8);height:2px;background:#9c7a3c}
+.gt-card{position:relative;background:#fff;border:1px solid #e6dcc8;border-top:3px solid #9c7a3c;padding:30px 22px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:300px}
+.gt-card:before{content:'';position:absolute;top:-47px;left:50%;width:2px;height:44px;background:#9c7a3c;transform:translateX(-50%)}
+.gt-card:after{content:'';position:absolute;top:-52px;left:50%;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #9c7a3c;transform:translateX(-50%)}
+.gt-logos{height:130px;width:100%;display:flex;align-items:center;justify-content:center;gap:14px}
+.gt-logos img{width:auto;height:auto;max-width:100%;max-height:96px;object-fit:contain}
+.gt-logos.two img{max-width:46%;max-height:78px}
+.gt-names{font-size:12px;color:#6b6152;margin-top:8px;line-height:1.5}
+.gt-card h3{margin-top:auto;padding-top:20px;width:100%;border-top:1px solid #efe6d4;font:400 26px/1.15 Georgia,serif;letter-spacing:-.02em;color:#1a1a1a}
+@media(max-width:900px){.gt-head{display:block}.gt-head p{margin-top:16px}.gt-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-top:24px}.gt-row:before,.gt-card:before,.gt-card:after{display:none}.gt-card{min-height:250px}}
+@media(max-width:520px){.gt-row{grid-template-columns:1fr}.gt-root{width:170px;height:170px}.gt-root img{width:92px}}
+
+/* ---------- GOLD + WHITE instead of dark ---------- */
+.topline{background:#9c7a3c;color:#fff}
+.header .headercta{background:#9c7a3c!important;color:#fff!important;border-color:#9c7a3c!important}
+.hero{background:#9c7a3c}
+.hero:after{background:linear-gradient(90deg,rgba(156,122,60,.55),rgba(156,122,60,.05) 75%)}
+.hero-copy{background:linear-gradient(135deg,rgba(156,122,60,.92),rgba(128,99,46,.82))}
+.hero .kicker{color:#fff}
+.hero .arrow{background:#fff;border-color:#fff;color:#9c7a3c}
+.hero-edition{background:rgba(156,122,60,.75)}
+.gallery-slide{background:#f6f1e7}
+.gallery-tools button:hover{background:#9c7a3c;color:#fff}
+#businesses .work-credit,.business-feature .tag,.portrait-label,.impact-photo .label{background:rgba(156,122,60,.92)!important;color:#fff}
+.journey-image{background:#9c7a3c}
+.journey-controls{background:linear-gradient(120deg,#9c7a3c,#80632e)}
+.journey-visual-title{background:rgba(156,122,60,.8)}
+.team-portrait:after{background:linear-gradient(180deg,rgba(156,122,60,.35) 0%,transparent 22%,transparent 70%,rgba(128,99,46,.7) 100%)}
+.impact{background:#f6f1e7;color:#1a1a1a}
+.impact-body .kicker{color:#9c7a3c}
+.impact-body h2{color:#1a1a1a}
+.impact-body>p,.impact .accordion p{color:#5b554b}
+.impact .accordion{border-top-color:#d8ccb5}
+.impact .accordion details{border-bottom-color:#d8ccb5}
+.impact .accordion summary{color:#1a1a1a}
+.impact .accordion summary:after{color:#9c7a3c}
+.impact .textlink{color:#1a1a1a}
+.footer{background:#9c7a3c;color:#fff}
+.footer h3{color:#fff}
+.footer p,.footer a{color:#fff;opacity:.9}
+.footer a:hover{opacity:1;color:#fff}
+.footer strong{color:#fff}
+.footer-bottom{border-top-color:rgba(255,255,255,.35);color:#fff}
+/* decorative short lines: none anywhere */
+.chapter-rule,.hero-edition i{display:none}
+.impact .impact-framework{background:#fff;border:1px solid #e4d8c2}
+.impact .framework-title{color:#9c7a3c}
+.impact .focus-flow b{background:#9c7a3c;border-color:#9c7a3c;color:#fff}
+.impact .focus-flow span{color:#5b554b}
